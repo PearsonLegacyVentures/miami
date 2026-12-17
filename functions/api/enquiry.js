@@ -10,7 +10,7 @@ export async function onRequestPost({request,env}){
  if(d.website)return reply({ok:false,error:"Invalid request."},400);
  const fields={};for(const [key,n] of Object.entries({service:35,duration:12,guests:4,area:80,property:190,date:12,time:7,name:130,email:254,phone:35,notes:1250,source:200}))fields[key]=clean(d[key],n);
  const required=["service","duration","guests","area","property","date","time","name","email","phone"];if(required.some(k=>!fields[k]))return reply({ok:false,error:"Complete all required fields."},400);
- const allowed=["swedish","deep","couples","villa","hotel","group","yacht"];if(!allowed.includes(fields.service)||!["60","90","other"].includes(fields.duration))return reply({ok:false,error:"Invalid treatment."},400);
+ const allowed=["swedish","deep","couples","villa","hotel","group","yacht"];if(!allowed.includes(fields.service)||!["60","90","120","120-inclusive","other"].includes(fields.duration))return reply({ok:false,error:"Invalid treatment."},400);
  const guests=Number(fields.guests);if(!Number.isInteger(guests)||guests<1||guests>10||(fields.service==="couples"&&guests!==2))return reply({ok:false,error:"Invalid guest count."},400);
  if(!/^[^@ ]+@[^@ ]+\.[^@ ]+$/.test(fields.email)||!/\+?[0-9\s()+.-]{7,25}/.test(fields.phone))return reply({ok:false,error:"Invalid contact details."},400);
  if(!/^\d{4}-\d{2}-\d{2}$/.test(fields.date)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(fields.time)||fields.time<"10:00"||fields.time>"19:00")return reply({ok:false,error:"Invalid date/time."},400);
